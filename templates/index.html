@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potabilidad</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Roboto, sans-serif;
+            background-color: #f0f2f5;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            max-width: 800px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        input[type="number"] {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        button {
+            grid-column: 1 / -1;
+            padding: 1rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        .prediction {
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+        .potable {
+            color: #28a745;
+            background-color: #e9f7eb;
+        }
+        .no-potable {
+            color: #dc3545;
+            background-color: #fbebee;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>💧 Predicción de Potabilidad del Agua</h1>
+
+    <form action="/predict" method="POST">
+        {% for field in ['ph', 'Hardness', 'Solids', 'Chloramines', 'Sulfate',
+                        'Conductivity', 'Organic_carbon', 'Trihalomethanes', 'Turbidity'] %}
+            <div class="input-group">
+                <label for="{{ field }}">{{ field }}</label>
+                <input type="number" step="any" id="{{ field }}" name="{{ field }}" required>
+            </div>
+        {% endfor %}
+        <button type="submit">Obtener Predicción</button>
+    </form>
+
+    <div class="result">
+        {% if prediction_text %}
+            <h2 class="prediction">{{ prediction_text }}</h2>
+            <p class="confidence">{{ confidence_text }}</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>
